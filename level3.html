@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<HTML lang="en" >
+<HEAD>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> TREASURE HUNT</title>
+    <link rel="stylesheet" href="style.css">
+</HEAD>
+
+<body>
+    <div class="container">
+        <h1>TREASURE HUNT</h1>
+        <P class="tagline">•Think •Solve •Win</P>
+        <p class="description">Find the place where clues are hidden and submit your keys to open the next level</p>
+        <h2>level 3</h2>
+        <p class="riddle">The labs of EISEN tech event</p>
+
+        <p id="riddle"></p>
+        <input type="text" id="level3" placeholder="enter your key" required><br><br>
+        <button type="submit" id="button">submit</button>
+    </div>
+    <script>
+        let level3 = document.getElementById("level3");
+        let button = document.getElementById("button");
+        let riddle = document.getElementById("riddle")
+        button.addEventListener("click", () => {
+            if (level3.value !== "" && level3.value === "#C@") {
+                window.location.href = "level4.html";
+            } else {
+                riddle.textContent = " Fail Here So You Don't Fail in Exams😁";
+
+                riddle.classList.add("fail");
+
+            }
+
+        })
+
+    </script>
+</body>
+
+</HTML>

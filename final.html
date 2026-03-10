@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<HTML lang="en">
+<HEAD>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> TREASURE HUNT</title>
+    <link rel="stylesheet" href="style.css">
+</HEAD>
+
+<body>
+    <div class="container">
+        <h1>TREASURE HUNT</h1>
+        <P class="tagline">•Think •Solve •Win</P>
+        <p class="description">Find the place where clues are hidden and submit your keys to open the next level</p>
+        <h2>Final Level</h2>
+        <p class="riddle">7998<br></p>
+        <p id="riddle"></p>
+        <input type="text" id="final" placeholder="enter your key" required><br><br>
+        <button type="submit" id="button">submit</button>
+    </div>
+ <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let final = document.getElementById("final");
+let button = document.getElementById("button");
+let riddle = document.getElementById("riddle");
+let container = document.querySelector(".container");
+
+button.addEventListener("click", () => {
+
+    if (final.value !== "" && final.value === "C1LOV@K") {
+
+        container.innerHTML = "<h1 class='win'>🎉 You Win The Treasure Hunt 🎉</h1>";
+
+        confetti({
+            particleCount: 200,
+            spread: 120,
+            origin: { y: 0.6 }
+        });
+
+    } else {
+        riddle.textContent = "Last Level: Where Legends Panic... try one more time 😉🥲";
+        riddle.classList.add("fail");
+    }
+
+});
+</script>
+</body>
+
+</HTML>
